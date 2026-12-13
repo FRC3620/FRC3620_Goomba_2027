@@ -3,6 +3,7 @@
 // the WPILib BSD license file in the root directory of this project.
 
 package first.robot.Subsystems;
+import first.robot.Robot;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
@@ -56,7 +57,7 @@ public class ArmSubsystem implements Mechanism {
       .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a TalonFX with CAN ID 1.
-  private final TalonFX motor = new TalonFX(1, null);
+  private final TalonFX motor = new TalonFX(1, Robot.canBus);
 
   // The SmartMotorController applies the config to the TalonFX, which drives one
   // Kraken.
