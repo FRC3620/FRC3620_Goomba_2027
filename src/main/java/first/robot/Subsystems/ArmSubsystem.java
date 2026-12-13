@@ -12,6 +12,8 @@ import static org.wpilib.units.Units.Feet;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import first.robot.Robot;
+
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.math.controller.ArmFeedforward;
@@ -56,7 +58,7 @@ public class ArmSubsystem implements Mechanism {
       .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a TalonFX with CAN ID 1.
-  private final TalonFX motor = new TalonFX(1, null);
+  private final TalonFX motor = new TalonFX(1, Robot.canBus);
 
   // The SmartMotorController applies the config to the TalonFX, which drives one
   // Kraken.
